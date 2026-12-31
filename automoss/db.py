@@ -39,7 +39,8 @@ def main():
             if not cursor.fetchone()['E']:
                 # User does not exist
                 cursor.execute(
-                    f"CREATE USER IF NOT EXISTS '{DB_USER}'@'%' IDENTIFIED WITH mysql_native_password BY '{DB_PASSWORD}';")
+                    f"CREATE USER IF NOT EXISTS '{DB_USER}'@'%' IDENTIFIED BY '{DB_PASSWORD}';")
+#                    f"CREATE USER IF NOT EXISTS '{DB_USER}'@'%' IDENTIFIED WITH mysql_native_password BY '{DB_PASSWORD}';")
                 cursor.execute(f"GRANT ALL ON {DB_NAME}.* TO '{DB_USER}'@'%';")
                 cursor.execute('FLUSH PRIVILEGES;')
 

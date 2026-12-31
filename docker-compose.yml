@@ -1,20 +1,37 @@
-version: '3'
 services:
   app:
     build: .
-    depends_on: 
-      - sql
-      - redis
+    depends_on:
+      sql:
+        condition: service_healthy
+      redis:
+        condition: service_started
     volumes:
-      - $PWD/media:/app/media
-    port:
-      - 8080:80
+      - ./media:/app/media
+    ports:
+      - "8016:80"
   sql:
     image: mysql:latest
     environment:
       - MYSQL_ROOT_PASSWORD=
       - MYSQL_ALLOW_EMPTY_PASSWORD=TRUE
     volumes:
-      - $PWD/sql:/var/lib/mysql
+      - sql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
   redis:
     image: redis
+#  networks:
+#      - shared
+
+volumes:
+  sql_data:
+
+#networks:
+#  shared:
+#    external: true
+#    name: reverse-proxy-shared

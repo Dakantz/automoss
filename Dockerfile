@@ -1,7 +1,7 @@
-FROM ubuntu
+FROM ubuntu:24.04
 
-
-ENV DEBIAN_FRONTEND="noninteractive" TZ="Europe/Vienna"
+ENV DEBIAN_FRONTEND="noninteractive" TZ="Asia/Kuala_Lumpur" \
+PIP_BREAK_SYSTEM_PACKAGES=1
 
 # Install necessary dependencies for starting mysql
 WORKDIR /app
