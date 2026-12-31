@@ -29,17 +29,18 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 
 # Hostname
 HOSTNAME = os.getenv("HOST_NAME")
-
+PROD_HOSTNAME = os.getenv("PROD_HOST_NAME")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
 # Specify local/testing server hosts
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0', HOSTNAME]
+CSRF_TRUSTED_ORIGINS= [ HOSTNAME ]
 
 if not DEBUG:
     # Specify production server hosts
-    ALLOWED_HOSTS += ['automoss.azurewebsites.net']
+    ALLOWED_HOSTS += [ PROD_HOSTNAME ]
 
     # Uncomment this if not proxies being used (causes too many redirects issue)
     # SECURE_SSL_REDIRECT = True
@@ -143,20 +144,28 @@ LOGIN_URL = "/user/login/"
 # Currently returns logged_out.html
 # LOGOUT_REDIRECT_URL = '/accounts/login'
 
-EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS")
+#EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS")
+#EMAIL_USE_SSL = os.getenv("EMAIL_USE_SSL")
+EMAIL_USE_TLS = os.getenv(
+    "EMAIL_USE_TLS", "False"
+).strip().lower() == "true"
+EMAIL_USE_SSL = os.getenv(
+    "EMAIL_USE_SSL", "False"
+).strip().lower() == "true"
 EMAIL_HOST = os.getenv("EMAIL_HOST")
 EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER")
 EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD")
 EMAIL_PORT = os.getenv("EMAIL_PORT")
 
-DEFAULT_FROM_EMAIL = "automossapp@gmail.com"
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL") or "automossapp@gmail.com"
+#DEFAULT_FROM_EMAIL = "automossapp@gmail.com"
 
 # Internationalization
 # https://docs.djangoproject.com/en/3.2/topics/i18n/
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'Africa/Johannesburg'
+TIME_ZONE = 'Asia/Kuala_Lumpur'
 
 USE_I18N = True
 
